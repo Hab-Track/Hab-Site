@@ -21,8 +21,8 @@ function getRetroColor(retroName) {
 }
 
 function parseTimestamp(timestamp) {
-    if (timestamp && /\d{2}:\d{2}[+-Z]/.test(timestamp)) {
-        timestamp = timestamp.replace(/(\d{2}:\d{2})([+-Z])/, '$1:00$2');
+    if (timestamp && /\d{2}:\d{2}[+\-Z]/.test(timestamp)) {
+        timestamp = timestamp.replace(/(\d{2}:\d{2})([+\-Z])/, '$1:00$2');
     }
     return new Date(timestamp);
 }
@@ -264,9 +264,57 @@ function updateRetroStatsGrid(todayData) {
     grid.innerHTML = html;
 }
 
+function averageLast31Days(data) {
+    const buckets = new Map();
+    const result = [];
+
+    const latest = data.length > 0 ? parseTimestamp(data[data.length - 1].timestamp) : new Date();
+    const cutoff = new Date(latest);
+    cutoff.setDate(cutoff.getDate() - 31);
+
+    for (const entry of data) {
+        const ts = parseTimestamp(entry.timestamp);
+
+        if (ts < cutoff) {
+            result.push(entry);
+            continue;
+        }
+
+        const key = ts.toDateString();
+        let bucket = buckets.get(key);
+
+        if (!bucket) {
+            bucket = { ts, sums: new Map(), counts: new Map() };
+            buckets.set(key, bucket);
+        }
+
+        const retros = entry.retros || {};
+        for (const [name, value] of Object.entries(retros)) {
+            const count = typeof value === 'number' ? value : (value.avg || 0);
+            bucket.sums.set(name, (bucket.sums.get(name) || 0) + count);
+            bucket.counts.set(name, (bucket.counts.get(name) || 0) + 1);
+        }
+    }
+
+    for (const bucket of buckets.values()) {
+        const retros = {};
+        for (const [name, sum] of bucket.sums) {
+            retros[name] = Math.round(sum / bucket.counts.get(name));
+        }
+        result.push({ timestamp: bucket.ts.toISOString(), retros });
+    }
+
+    result.sort((a, b) => parseTimestamp(a.timestamp) - parseTimestamp(b.timestamp));
+    return result;
+}
+
 function createGraph(dataToPlot = null) {
     const traces = new Map();
-    const filteredData = dataToPlot || timeFilter?.getFilteredData() || onlineData;
+    let filteredData = dataToPlot || timeFilter?.getFilteredData() || onlineData;
+
+    if (timeFilter && timeFilter.currentFilter === 'all') {
+        filteredData = averageLast31Days(filteredData);
+    }
 
     for (const entry of filteredData) {
         const timestamp = parseTimestamp(entry.timestamp);
