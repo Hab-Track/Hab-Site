@@ -238,6 +238,7 @@ function renderParsedGraphs(parsedGraphs, scrollToCategory) {
 
             const isMobile = window.innerWidth < 768;
             const layout = graphData.layout;
+            delete layout.title;
             layout.showlegend = false;
             layout.height = isMobile ? 380 : 460;
             layout.margin = isMobile
