@@ -232,6 +232,19 @@
 }
 
 @media (max-width: 1000px) {
+    .topbar-left {
+        order: 1;
+    }
+
+    .topbar-right {
+        display: contents;
+    }
+
+    .nav-buttons {
+        order: 2;
+        margin-left: auto;
+    }
+
     .active-retro-form {
         position: static;
         transform: none;
