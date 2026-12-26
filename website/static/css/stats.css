@@ -25,6 +25,10 @@
     text-align: center;
 }
 
+.plot-panel .xtitle {
+    transform: translateX(-21px);
+}
+
 .plot-panel .plot-placeholder {
     height: 460px;
 }
@@ -180,6 +184,10 @@
 
     .plot-title {
         font-size: 1.05rem;
+    }
+
+    .plot-panel .xtitle {
+        transform: translateX(-24px);
     }
 
     .plot-panel .plot-placeholder {
