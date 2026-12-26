@@ -164,14 +164,14 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     dropdownHeader.addEventListener('click', () => {
-        retrosList.classList.toggle('show');
-        dropdownHeader.classList.toggle('active');
+        const open = retrosList.classList.toggle('show');
+        dropdownHeader.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.retros-dropdown')) {
             retrosList.classList.remove('show');
-            dropdownHeader.classList.remove('active');
+            dropdownHeader.setAttribute('aria-expanded', 'false');
         }
     });
 

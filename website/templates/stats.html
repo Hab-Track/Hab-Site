@@ -38,12 +38,25 @@
 </head>
 
 <body>
-    <div id="plots">
-        {% for categorie in categories %}
-        <div id="{{ categorie }}" class="plot-placeholder">
-            <div class="skeleton skeleton-graph">Loading graph...</div>
+    <main id="main" class="container stats-page">
+        <div class="page-head">
+            <h1>Asset stats</h1>
+            <p>Asset counts over time for each tracked retro. Hover a point for its
+                value; click a retro in the legend to hide or show it</p>
         </div>
-        {% endfor %}
-    </div>
+
+        <div id="plots">
+            {% for categorie in categories %}
+            <section class="plot-panel panel" aria-labelledby="{{ categorie }}-label">
+                <h2 id="{{ categorie }}-label" class="plot-title">{{ categorie|capitalize }}</h2>
+                <div id="{{ categorie }}" class="plot-placeholder">
+                    <div class="skeleton-graph">Loading graph...</div>
+                </div>
+            </section>
+            {% endfor %}
+        </div>
+    </main>
+
 </body>
+
 </html>

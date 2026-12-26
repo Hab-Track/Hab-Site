@@ -38,54 +38,62 @@
 </head>
 
 <body>
-    <div class="container">
-        <div class="page-header">
-            <h1>Online Statistics</h1>
-            <p>Real-time player counts across tracked retros</p>
+    <main id="main" class="container online-page">
+        <div class="page-head">
+            <h1>Players online</h1>
+            <p>Live player counts across tracked retros</p>
         </div>
-        
-        <div class="stats-cards-primary">
-            <div class="stat-card">
-                <div class="label">Total Players Online</div>
+
+        <div class="online-error panel" id="online-error" hidden>
+            <h2>Could not load player stats</h2>
+            <p id="online-error-message">The stats service did not answer. Try again in a few minutes.</p>
+            <button type="button" class="btn" id="online-retry">Try again</button>
+        </div>
+
+        <div class="online-hero panel">
+            <div class="online-hero-main">
+                <span class="label">Players online now</span>
                 <div class="value" id="total-online">-</div>
                 <div class="sub-label" id="total-online-time">-</div>
             </div>
-            <div class="stat-card">
-                <div class="label">Tracked Retros</div>
-                <div class="value" id="retro-count">-</div>
+            <div class="online-hero-side">
+                <div class="online-hero-fact">
+                    <span class="label">Tracked retros</span>
+                    <div class="value-sm" id="retro-count">-</div>
+                </div>
+                <div class="online-hero-fact">
+                    <span class="label">All-time peak</span>
+                    <div class="value-sm" id="all-time-peak">-</div>
+                    <div class="sub-label" id="all-time-peak-date">-</div>
+                </div>
+                <div class="online-hero-fact">
+                    <span class="label">24h peak</span>
+                    <div class="value-sm" id="peak-24h">-</div>
+                    <div class="sub-label" id="peak-24h-time">-</div>
+                </div>
+                <div class="online-hero-fact">
+                    <span class="label">24h average</span>
+                    <div class="value-sm" id="avg-24h">-</div>
+                </div>
             </div>
         </div>
 
-        <div class="stats-cards-secondary">
-            <div class="stat-card">
-                <div class="label">All-Time Peak</div>
-                <div class="value" id="all-time-peak">-</div>
-                <div class="sub-label" id="all-time-peak-date">-</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">24h Peak</div>
-                <div class="value" id="peak-24h">-</div>
-                <div class="sub-label" id="peak-24h-time">-</div>
-            </div>
-            <div class="stat-card">
-                <div class="label">24h Average</div>
-                <div class="value" id="avg-24h">-</div>
-            </div>
-        </div>
+        <section class="retro-stats-section panel" aria-labelledby="retro-stats-heading">
+            <h2 id="retro-stats-heading">Retro statistics for today</h2>
+            <div class="retro-stats-grid" id="retro-stats-grid"></div>
+        </section>
 
-        <div class="retro-stats-section">
-            <h3>Retro Statistics (24h)</h3>
-            <div class="retro-stats-grid" id="retro-stats-grid">
+        <section class="graph-section panel" aria-label="Player history graph">
+            <div class="graph-head">
+                <div id="time-filter-container"></div>
             </div>
-        </div>
-
-        <div class="graph-section">
-            <div id="time-filter-container"></div>
             <div id="online-graph" class="plot-placeholder">
-                <div class="skeleton skeleton-graph">Loading graph...</div>
+                <div class="skeleton-graph">Loading graph...</div>
             </div>
-            <div class="graph-hint">Double click on a retro to isolate it</div>
-        </div>
-    </div>
+            <p class="graph-hint">Double-click a retro in the legend to isolate it</p>
+        </section>
+    </main>
+
 </body>
+
 </html>

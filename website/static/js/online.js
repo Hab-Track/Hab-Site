@@ -3,6 +3,18 @@ let retroInfo = {};
 let timeFilter;
 let resizeObserver;
 
+function chartColors() {
+    if (window.HabTheme) return HabTheme.chart();
+    return {
+        text: '#ffffff',
+        grid: 'rgba(255,255,255,0.1)',
+        hoverBg: '#24204a',
+        hoverText: '#ffffff',
+        hoverBorder: '#ffd23f',
+        font: 'sans-serif'
+    };
+}
+
 function stringToColor(str) {
     let hash = 0;
     for (let i = 0; i < str.length; i++) {
@@ -28,7 +40,7 @@ function parseTimestamp(timestamp) {
 }
 
 function showSkeletonLoaders() {
-    const statsCards = document.querySelectorAll('.stat-card .value');
+    const statsCards = document.querySelectorAll('#total-online, .online-hero-fact .value-sm');
     statsCards.forEach(card => {
         card.innerHTML = '<div class="skeleton skeleton-text"></div>';
     });
@@ -39,6 +51,7 @@ function showSkeletonLoaders() {
 
 async function loadOnlineStats(showLoaders = true) {
     if (showLoaders) {
+        setContentVisible(true);
         showSkeletonLoaders();
     }
 
@@ -51,11 +64,11 @@ async function loadOnlineStats(showLoaders = true) {
             retroInfo = result.retro_info || {};
             await initializeData();
         } else {
-            showError('No data available');
+            showError('No player stats are available right now. Try again in a few minutes.');
         }
     } catch (error) {
         console.error('Error loading online stats:', error);
-        showError('Failed to load statistics');
+        showError('The stats service did not answer. Try again in a few minutes.');
     }
 }
 
@@ -309,6 +322,7 @@ function averageLast31Days(data) {
 }
 
 function createGraph(dataToPlot = null) {
+    const colors = chartColors();
     const traces = new Map();
     let filteredData = dataToPlot || timeFilter?.getFilteredData() || onlineData;
 
@@ -365,46 +379,46 @@ function createGraph(dataToPlot = null) {
 
     const layout = {
         title: {
-            text: 'Online Players History',
             font: {
-                color: 'white',
+                color: colors.text,
+                family: colors.font,
                 size: isMobile ? 16 : 20
             }
         },
         xaxis: {
-            color: 'white',
-            gridcolor: 'rgba(255, 255, 255, 0.1)',
+            color: colors.text,
+            gridcolor: colors.grid,
             tickfont: { size: isMobile ? 10 : 14 },
             tickangle: isMobile ? -45 : 0,
             type: 'date',
             ...(xMin && xMax ? { range: [xMin, xMax] } : {})
         },
         yaxis: {
-            color: 'white',
-            gridcolor: 'rgba(255, 255, 255, 0.1)',
+            color: colors.text,
+            gridcolor: colors.grid,
             tickfont: { size: isMobile ? 10 : 14 }
         },
-        font: { color: 'white' },
+        font: { color: colors.text, family: colors.font },
         plot_bgcolor: 'rgba(0,0,0,0)',
         paper_bgcolor: 'rgba(0,0,0,0)',
         hovermode: 'closest',
         hoverlabel: {
-            bgcolor: '#000000',
+            bgcolor: colors.hoverBg,
             font: {
                 size: isMobile ? 12 : 16,
-                family: 'Segoe UI',
-                color: 'white'
+                family: colors.font,
+                color: colors.hoverText
             },
-            bordercolor: 'rgba(255, 255, 255, 0.2)'
+            bordercolor: colors.hoverBorder
         },
         legend: {
             orientation: 'h',
             y: isMobile ? -0.3 : -0.15,
             font: {
-                color: 'white',
+                color: colors.text,
                 size: isMobile ? 10 : 12
             },
-            bordercolor: 'rgba(255, 255, 255, 0.2)',
+            bordercolor: colors.grid,
             borderwidth: 1
         },
         height: isMobile ? 400 : 450,
@@ -453,13 +467,37 @@ function setupResizeHandler() {
     resizeObserver.observe(plotDiv);
 }
 
+function setContentVisible(visible) {
+    const errorBox = document.getElementById('online-error');
+    const graph = document.getElementById('online-graph');
+    if (errorBox) errorBox.hidden = true;
+    if (graph) graph.hidden = !visible;
+    document.querySelectorAll('.online-hero, .retro-stats-section, .graph-section').forEach(el => {
+        el.hidden = !visible;
+    });
+}
+
 function showError(message) {
-    const plotDiv = document.getElementById('online-graph');
-    plotDiv.innerHTML = `<div class="plot-placeholder">${message}</div>`;
+    setContentVisible(false);
+    const errorBox = document.getElementById('online-error');
+    const text = document.getElementById('online-error-message');
+    const graph = document.getElementById('online-graph');
+    if (errorBox && text) {
+        text.textContent = message;
+        errorBox.hidden = false;
+    } else if (graph) {
+        graph.innerHTML = `<div class="plot-placeholder">${message}</div>`;
+        graph.hidden = false;
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
     setupResizeHandler();
     loadOnlineStats(true);
     setInterval(() => loadOnlineStats(false), 300000);
+
+    const retry = document.getElementById('online-retry');
+    if (retry) {
+        retry.addEventListener('click', () => loadOnlineStats(true));
+    }
 });

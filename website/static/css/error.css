@@ -1,0 +1,36 @@
+.error-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+}
+
+.error-panel {
+    width: min(100%, 680px);
+    padding: clamp(1.75rem, 5vw, 3rem);
+    text-align: left;
+}
+
+.error-title {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 0.6rem;
+    text-transform: none;
+}
+
+.error-message {
+    color: var(--text-dim);
+    max-width: 48ch;
+    margin-bottom: 1.75rem;
+}
+
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+@media (max-width: 520px) {
+    .error-actions .btn {
+        width: 100%;
+    }
+}

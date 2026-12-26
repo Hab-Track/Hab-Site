@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     {% include 'default.html' %}
@@ -9,19 +9,19 @@
     <meta property="og:image" content="https://habtrack.top/img/search.png">
     <meta name="description" content="Search assets from Hab Track">
     
-        <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "WebApplication",
-            "name": "Hab Track - Search",
-            "description": "Search assets from Hab Track",
-            "url": "https://habtrack.top/online",
-            "applicationCategory": "StatisticsApplication",
-            "operatingSystem": "All"
-        }
-        </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Hab Track - Search",
+        "description": "Search assets from Hab Track",
+        "url": "https://habtrack.top/search",
+        "applicationCategory": "StatisticsApplication",
+        "operatingSystem": "All"
+    }
+    </script>
 
-    <title>Hab Search</title>
+    <title>Hab Track - Search assets</title>
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/search.css') }}">
     <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
     {% if not api_error %}
@@ -30,64 +30,81 @@
 </head>
 
 <body>
-    <div class="container">
+    <main id="main" class="container">
+        <div class="page-head">
+            <h1>Search assets</h1>
+            <p>Find badges, furniture, clothes and effects by classname, name or description across tracked retros</p>
+        </div>
+
         {% if api_error %}
-        <div class="no-results error" style="margin-top: 50px; padding: 20px; text-align: center;">
-            <h2>Search Unavailable</h2>
+        <div class="no-results error panel">
+            <h2>Search is unavailable</h2>
             <p>{{ api_error }}</p>
-            <p>Please try again later or contact the administrator.</p>
+            <p>Try again in a few minutes.</p>
         </div>
         {% else %}
         <form id="searchForm" method="POST">
-            <div class="search-bar">
-                <input type="text" class="search-input" name="search" placeholder="Search...">
-                <button type="button" class="search-button" id="abort-search">Abort</button>
-                <button type="submit" class="search-button">Search</button>
+            <div class="search-bar panel">
+                <label for="search-query" class="sr-only">Search assets</label>
+                <input type="text" id="search-query" class="search-input" name="search" placeholder="Type a classname, a name or a description..." autocomplete="off">
+                <button type="button" class="btn search-button" id="abort-search">Stop</button>
+                <button type="submit" class="btn btn-primary search-button">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M20 20l-3.5-3.5"></path>
+                    </svg>
+                    Search
+                </button>
             </div>
 
             <div class="filters">
-                <div class="filter">
-                    <h4>Categories:</h4>
+                <div class="filter panel">
+                    <h2 class="filter-title">Categories</h2>
                     <div class="category-filters">
                         {% for category in [('badges', 'Badges'), ('furnis', 'Furniture'), ('clothes', 'Clothes'),
                         ('effects', 'Effects')] %}
-                        <label>
-                            <input type="checkbox" name="categories" value="{{ category[0] }}" checked
-                                style="display: none;">
+                        <label class="chip">
+                            <input type="checkbox" name="categories" value="{{ category[0] }}" checked>
                             <span>{{ category[1] }}</span>
                         </label>
                         {% endfor %}
                     </div>
                 </div>
 
-                <div class="filter">
-                    <h4>Search in:</h4>
+                <div class="filter panel">
+                    <h2 class="filter-title">Search in</h2>
                     <div class="search-filters">
-                        <label>
-                            <input type="checkbox" name="search_in" value="name" checked style="display: none;">
+                        <label class="chip">
+                            <input type="checkbox" name="search_in" value="name" checked>
                             <span>Classname</span>
                         </label>
-                        <label>
-                            <input type="checkbox" name="search_in" value="title" checked style="display: none;">
+                        <label class="chip">
+                            <input type="checkbox" name="search_in" value="title" checked>
                             <span>Name</span>
                         </label>
-                        <label>
-                            <input type="checkbox" name="search_in" value="description" checked style="display: none;">
+                        <label class="chip">
+                            <input type="checkbox" name="search_in" value="description" checked>
                             <span>Description</span>
                         </label>
                     </div>
                 </div>
 
-                <div class="filter">
-                    <h4>Retros:</h4>
+                <div class="filter panel filter--retros">
+                    <h2 class="filter-title">Retros</h2>
                     <div class="retros-dropdown">
-                        <div class="dropdown-header">Select Retros (<span id="selected-count">0</span>)</div>
-                        <div class="retros-list">
+                        <button type="button" class="dropdown-header" aria-expanded="false">
+                            <span>Selected retros (<span id="selected-count">0</span>)</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 9l6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="retros-list panel">
                             <div class="retro-search">
-                                <input type="text" placeholder="Search retros..." id="retro-search-input">
+                                <label for="retro-search-input" class="sr-only">Filter retros</label>
+                                <input type="text" placeholder="Filter retros..." id="retro-search-input">
                             </div>
                             <div class="retros-list-content">
-                                <label><input type="checkbox" id="select-all-retros" checked> Select All</label>
+                                <label><input type="checkbox" id="select-all-retros" checked> Select all</label>
                                 {% for hotel in retros %}
                                 <label>
                                     <input type="checkbox" name="retros" value="{{ hotel }}" checked>
@@ -99,23 +116,24 @@
                     </div>
                 </div>
 
-                <div class="filter">
-                    <h4>Options:</h4>
+                <div class="filter panel">
+                    <h2 class="filter-title">Options</h2>
                     <div class="options-filters">
-                        <label>
-                            <input type="checkbox" id="disable-previews" style="display: none;">
-                            <span>Disable Previews</span>
+                        <label class="chip">
+                            <input type="checkbox" id="disable-previews">
+                            <span>Hide previews</span>
                         </label>
                     </div>
                 </div>
             </div>
         </form>
 
-        <div class="loading" id="loading"></div>
-        <div id="execution-time"></div>
+        <div class="loading" id="loading" role="status" aria-label="Searching"></div>
+        <div id="execution-time" aria-live="polite"></div>
         <div id="results-container"></div>
         {% endif %}
-    </div>
+    </main>
+
 </body>
 
 </html>

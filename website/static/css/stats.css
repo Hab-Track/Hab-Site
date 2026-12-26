@@ -1,10 +1,48 @@
-#plots {
-	max-width: 100%;
-	overflow: hidden;
+.stats-page {
+    width: min(100% - 2rem, 1680px);
+    padding-bottom: 3.5rem;
 }
 
-.plot-placeholder {
-	height: 450px;
-	text-align: center;
-	line-height: 450px;
+.stats-page .page-head {
+    margin-bottom: 1.75rem;
+}
+
+#plots {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+.plot-panel {
+    padding: clamp(0.9rem, 2vw, 1.4rem);
+    overflow: hidden;
+}
+
+.plot-title {
+    font-size: 1.2rem;
+    margin: 0 0 0.6rem;
+    text-align: center;
+}
+
+.plot-panel .plot-placeholder {
+    height: 560px;
+}
+
+.plot-panel .plotly {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .stats-page {
+        width: min(100% - 1.25rem, 100%);
+    }
+
+    .plot-title {
+        font-size: 1.05rem;
+    }
+
+    .plot-panel .plot-placeholder {
+        height: 420px;
+    }
 }

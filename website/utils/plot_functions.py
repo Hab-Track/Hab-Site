@@ -1,5 +1,12 @@
 import plotly.graph_objs as go
 
+TEXT_COLOR = "#e9eef6"
+GRID_COLOR = "rgba(255, 255, 255, 0.08)"
+HOVER_BG = "#1b2330"
+HOVER_BORDER = "#35445c"
+FONT_FAMILY = "Manrope, sans-serif"
+
+
 def string_to_color(s):
     hash_val = 0
     for char in s:
@@ -10,6 +17,7 @@ def string_to_color(s):
     lightness = 55 + (abs(hash_val >> 8) % 15)
     
     return f'hsl({hue}, {saturation}%, {lightness}%)'
+
 
 def create_plot_for_category(data, category, show_active_only):
     fig = go.Figure()
@@ -47,17 +55,19 @@ def create_plot_for_category(data, category, show_active_only):
         ))
 
     fig.update_layout(
-        title=f'{category.capitalize()}',
-        xaxis_title='Date',
-        yaxis_title='Count',
-        font=dict(color='white'),
+        title=dict(text=category.capitalize(), font=dict(color=TEXT_COLOR, family=FONT_FAMILY)),
+        xaxis=dict(title='Date', color=TEXT_COLOR, gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
+        yaxis=dict(title='Count', color=TEXT_COLOR, gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
+        font=dict(color=TEXT_COLOR, family=FONT_FAMILY),
+        legend=dict(font=dict(color=TEXT_COLOR), bordercolor=GRID_COLOR),
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
         hoverlabel=dict(
-            bgcolor='#2c2c2c',
+            bgcolor=HOVER_BG,
+            bordercolor=HOVER_BORDER,
             font_size=16,
-            font_family='Segoe UI',
-            font_color='white'
+            font_family=FONT_FAMILY,
+            font_color=TEXT_COLOR
         )
     )
     
