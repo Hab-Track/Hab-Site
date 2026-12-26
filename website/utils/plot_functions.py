@@ -55,11 +55,10 @@ def create_plot_for_category(data, category, show_active_only):
         ))
 
     fig.update_layout(
-        title=dict(text=category.capitalize(), font=dict(color=TEXT_COLOR, family=FONT_FAMILY)),
         xaxis=dict(title='Date', color=TEXT_COLOR, gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
         yaxis=dict(title='Count', color=TEXT_COLOR, gridcolor=GRID_COLOR, zerolinecolor=GRID_COLOR),
         font=dict(color=TEXT_COLOR, family=FONT_FAMILY),
-        legend=dict(font=dict(color=TEXT_COLOR), bordercolor=GRID_COLOR),
+        showlegend=False,
         plot_bgcolor='rgba(0,0,0,0)',
         paper_bgcolor='rgba(0,0,0,0)',
         hoverlabel=dict(

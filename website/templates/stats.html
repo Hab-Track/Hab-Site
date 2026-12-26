@@ -41,8 +41,19 @@
     <main id="main" class="container stats-page">
         <div class="page-head">
             <h1>Asset stats</h1>
-            <p>Asset counts over time for each tracked retro. Hover a point for its
-                value; click a retro in the legend to hide or show it</p>
+            <p>Asset counts over time for each tracked retro.<br>
+                Click a retro to show / hide it, double-click to isolate it</p>
+        </div>
+
+        <div id="shared-legend">
+            <div class="plot-legend panel legend-placeholder" aria-hidden="true">
+                <div class="skeleton legend-search-skeleton"></div>
+                <div class="legend-list">
+                    {% for _ in range(42) %}
+                    <div class="skeleton legend-item-skeleton"></div>
+                    {% endfor %}
+                </div>
+            </div>
         </div>
 
         <div id="plots">

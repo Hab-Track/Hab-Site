@@ -26,11 +26,151 @@
 }
 
 .plot-panel .plot-placeholder {
-    height: 560px;
+    height: 460px;
 }
 
 .plot-panel .plotly {
     width: 100%;
+}
+
+#shared-legend {
+    margin-bottom: 1rem;
+}
+
+.plot-legend {
+    padding: 0.9rem 1rem;
+}
+
+.legend-placeholder .legend-search-skeleton {
+    width: min(100%, 240px);
+    height: 30px;
+    margin: 0 auto 0.65rem;
+    border-radius: 999px;
+}
+
+.legend-placeholder .legend-list {
+    max-height: none;
+    height: 8.9rem;
+    overflow: hidden;
+}
+
+.legend-placeholder .legend-item-skeleton {
+    height: 18px;
+    align-self: center;
+    border-radius: 4px;
+}
+
+.plot-legend input.legend-search {
+    display: block;
+    width: min(100%, 240px);
+    margin: 0 auto 0.65rem;
+    padding: 0.3rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+.plot-legend input.legend-search::placeholder {
+    color: var(--text-mute);
+}
+
+.plot-legend input.legend-search:hover {
+    border-color: var(--line-strong);
+}
+
+.plot-legend input.legend-search:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.legend-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 0.1rem 0.9rem;
+    max-height: 8.9rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 0.35rem;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .legend-list {
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-strong) transparent;
+    }
+}
+
+.legend-list::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.legend-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.legend-list::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
+}
+
+.legend-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-mute);
+    background-clip: padding-box;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.22rem 0.3rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text);
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.legend-item:hover {
+    background: var(--panel-2);
+}
+
+.legend-item[hidden] {
+    display: none;
+}
+
+.legend-item.is-off {
+    color: var(--text-mute);
+}
+
+.legend-item.is-off .legend-dot {
+    opacity: 0.25;
+}
+
+.legend-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 @media (max-width: 768px) {
@@ -43,6 +183,37 @@
     }
 
     .plot-panel .plot-placeholder {
-        height: 420px;
+        height: 380px;
+    }
+
+    .legend-placeholder .legend-search-skeleton {
+        width: 100%;
+        height: 34px;
+    }
+
+    .legend-placeholder .legend-list {
+        height: 6.6rem;
+    }
+
+    .legend-placeholder .legend-item-skeleton {
+        height: 16px;
+    }
+
+    .plot-legend input.legend-search {
+        width: 100%;
+        font-size: 16px;
+        padding: 0.4rem 0.7rem;
+    }
+
+    .legend-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.1rem 0.5rem;
+        max-height: 6.6rem;
+        padding-right: 0.2rem;
+    }
+
+    .legend-item {
+        font-size: 0.85rem;
+        padding: 0.22rem 0.15rem;
     }
 }
