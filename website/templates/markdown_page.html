@@ -29,7 +29,7 @@
 
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        function initMarkdownPage() {
             const headings = document.querySelectorAll('.markdown-body h2, .markdown-body h3');
             const toc = document.getElementById('toc');
             const tocList = document.createElement('ul');
@@ -66,7 +66,12 @@
                 link.setAttribute('target', '_blank');
                 link.setAttribute('rel', 'noopener');
             });
-        });
+        }
+
+        window.initMarkdownPage = initMarkdownPage;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMarkdownPage);
+        }
     </script>
 </body>
 

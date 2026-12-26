@@ -69,7 +69,7 @@ function buildSharedLegend(plots) {
             });
 
             if (changedIndices.length) {
-                Plotly.restyle(entry.plotDiv, { visible: changedValues }, [changedIndices]).then(function() {
+                Plotly.restyle(entry.plotDiv, { visible: changedValues }, changedIndices).then(function() {
                     bindTraceNodes(entry);
                     applyNodeDisplay(entry);
                 });
@@ -272,20 +272,20 @@ function renderParsedGraphs(parsedGraphs, scrollToCategory) {
     });
 }
 
-$(document).ready(function() {
+function initStatsPage() {
     initWorker();
-    
+
     var showActiveOnly = new URLSearchParams(window.location.search).get('show_active_only') === 'true';
     $('#show_active_only').prop('checked', showActiveOnly);
     loadGraphs();
 
-    $('#show_active_only').change(function() {
+    $('#show_active_only').off('change').change(function() {
         updateGraphs();
     });
-    
-    window.addEventListener('popstate', function() {
-        var showActiveOnly = new URLSearchParams(window.location.search).get('show_active_only') === 'true';
-        $('#show_active_only').prop('checked', showActiveOnly);
-        loadGraphs();
-    });
-});
+}
+
+window.initStatsPage = initStatsPage;
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStatsPage);
+}

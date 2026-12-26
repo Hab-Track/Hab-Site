@@ -60,7 +60,7 @@ async function processNitroFile(url) {
     return null;
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+function initSearchPage() {
     const dropdownHeader = document.querySelector('.dropdown-header');
     const retrosList = document.querySelector('.retros-list');
     const selectAllCheckbox = document.getElementById('select-all-retros');
@@ -168,12 +168,16 @@ document.addEventListener('DOMContentLoaded', function () {
         dropdownHeader.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    document.addEventListener('click', (e) => {
+    function closeRetrosDropdown(e) {
         if (!e.target.closest('.retros-dropdown')) {
             retrosList.classList.remove('show');
             dropdownHeader.setAttribute('aria-expanded', 'false');
         }
-    });
+    }
+    document.addEventListener('click', closeRetrosDropdown);
+    window.__pageCleanup = function () {
+        document.removeEventListener('click', closeRetrosDropdown);
+    };
 
     function updateSelectedCount() {
         const count = [...retroCheckboxes].filter(cb => cb.checked).length;
@@ -416,4 +420,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
     });
-});
+}
+
+window.initSearchPage = initSearchPage;
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSearchPage);
+}

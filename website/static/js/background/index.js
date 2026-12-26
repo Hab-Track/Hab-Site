@@ -3,6 +3,7 @@ import { createGrid } from './grid.js';
 import { World } from './world.js';
 import { Renderer } from './renderer.js';
 import { loadWorld, saveWorld } from './store.js';
+import { initRouter } from './router.js';
 
 function init() {
     const canvas = document.getElementById('bg-canvas');
@@ -101,3 +102,4 @@ function init() {
 }
 
 init();
+initRouter();

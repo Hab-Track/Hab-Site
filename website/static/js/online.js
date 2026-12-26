@@ -491,13 +491,32 @@ function showError(message) {
     }
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+function initOnlinePage() {
+    if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
+    }
+    timeFilter = null;
     setupResizeHandler();
     loadOnlineStats(true);
-    setInterval(() => loadOnlineStats(false), 300000);
+    const timer = setInterval(() => loadOnlineStats(false), 300000);
 
     const retry = document.getElementById('online-retry');
     if (retry) {
         retry.addEventListener('click', () => loadOnlineStats(true));
     }
-});
+
+    window.__pageCleanup = function () {
+        clearInterval(timer);
+        if (resizeObserver) {
+            resizeObserver.disconnect();
+            resizeObserver = null;
+        }
+    };
+}
+
+window.initOnlinePage = initOnlinePage;
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initOnlinePage);
+}

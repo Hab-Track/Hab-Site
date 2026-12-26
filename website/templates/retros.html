@@ -159,7 +159,7 @@
 
 
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
+        function initRetrosPage() {
             const retroData = {
                 retro_info: {{ retro_info|tojson }},
                 retro_status: {{ retro_status|tojson }}
@@ -204,7 +204,12 @@
             });
 
             updateCounts();
-        });
+        }
+
+        window.initRetrosPage = initRetrosPage;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initRetrosPage);
+        }
     </script>
 </body>
 
