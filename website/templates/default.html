@@ -21,7 +21,7 @@
 <link rel="prefetch" href="/img/logo.gif" as="image" type="image/gif">
 
 <script src="{{ url_for('static', filename='js/chart-colors.js') }}"></script>
-<script src="{{ url_for('static', filename='js/background.js') }}" defer></script>
+<script type="module" src="{{ url_for('static', filename='js/background/index.js') }}"></script>
 
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
